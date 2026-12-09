@@ -225,10 +225,10 @@ footer a{color:var(--ink)}
    Fill these from Campaign Manager 360 once the Floodlight activities exist.
    While any value still holds a placeholder, no Google tag is loaded and no event is sent. */
 const FREEFALL_MEASUREMENT = {
-  floodlightConfig: 'DC-FLOODLIGHT_CONFIG_ID',                                   // e.g. DC-1234567
-  visit:            'DC-FLOODLIGHT_CONFIG_ID/GROUP_TAG/VISIT_ACTIVITY_TAG+standard',
-  clickGooglePlay:  'DC-FLOODLIGHT_CONFIG_ID/GROUP_TAG/PLAY_ACTIVITY_TAG+standard',
-  clickAppStore:    'DC-FLOODLIGHT_CONFIG_ID/GROUP_TAG/APPSTORE_ACTIVITY_TAG+standard',
+  floodlightConfig: 'DC-18159432',
+  visit:            'DC-18159432/ffsite/ffvisit+standard',     // FF_LP_VISIT (491607588)
+  clickGooglePlay:  'DC-18159432/ffsite/ffgplay+standard',     // FF_LP_CLICK_PLAY (491608530)
+  clickAppStore:    'DC-18159432/ffsite/ffapple+standard',     // FF_LP_CLICK_IOS (491970403)
   appStoreProviderToken: ''   // App Store Connect provider token (pt) for campaign links; leave empty to skip
 };
 
