@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>freefall: CO₂ and O₂ tables, spoken</title>
+<meta name="description" content="freefall is a freediving apnea trainer for iPhone and Android. Build your CO₂ and O₂ tables round by round and train them eyes closed: every stage is spoken. Works offline. Pay once, no subscription.">
+<meta name="theme-color" content="#05141f">
+<link rel="canonical" href="https://justjazz903.github.io/freefall/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="freefall: your CO₂ and O₂ tables, spoken">
+<meta property="og:description" content="Build every round of the table you train, then do it eyes closed. Works offline. Pay once, no subscription.">
+<meta property="og:url" content="https://justjazz903.github.io/freefall/">
+<meta property="og:image" content="https://justjazz903.github.io/freefall/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#05141f;--bg2:#082130;--card:#0b2638;--ink:#f0f6f8;--mute:#b4c8d3;--aqua:#00e5ff;--gold:#ffd700;--ice:#9bd2f2;--line:rgba(240,246,248,.13)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--aqua)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(40px,7vw,96px) max(5vw,16px,env(safe-area-inset-left)) clamp(40px,7vw,96px) max(5vw,16px,env(safe-area-inset-right))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.2vw,68px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 14px;max-width:62ch}
+.mute{color:var(--mute)}
+.top{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.01em}
+.top img{width:40px;height:40px;border-radius:10px}
+.hero{background:radial-gradient(110% 80% at 80% 10%,#0f3a52 0%,var(--bg2) 38%,var(--bg) 75%);padding-top:max(20px,env(safe-area-inset-top))}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(28px,5vw,64px)}
+.hero h1 .ln{display:block}
+.lede{font-size:clamp(18px,1.8vw,21px);color:var(--mute);margin:20px 0 26px}
+.badges{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.badges a{display:block;border-radius:9px}
+.badges img{height:52px;width:auto}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:20px 0 0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
+.facts li{white-space:nowrap}
+.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--aqua);margin-right:8px;vertical-align:2px}
+.pic{position:relative;min-height:520px}
+.phone{position:relative;width:min(300px,64%);margin-left:auto;border-radius:38px;padding:10px;background:linear-gradient(160deg,#28404e,#0b1b26);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12)}
+.phone img{border-radius:29px;width:100%}
+.sheet{position:absolute;left:0;bottom:8%;width:min(290px,62%);background:rgba(7,26,38,.94);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;box-shadow:0 20px 40px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.sheet b{display:block;font-size:16px}
+.sheet small{color:var(--mute);font-size:13px}
+.sheet table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.sheet th{font-weight:600;color:var(--mute);text-align:right;padding:3px 4px;font-size:13px}
+.sheet th:first-child,.sheet td:first-child{text-align:left}
+.sheet td{text-align:right;padding:4px;border-top:1px solid var(--line)}
+.sheet tr.on td{background:rgba(255,215,0,.12)}
+.sheet .h{color:var(--gold);font-weight:700}
+.sheet .b{color:var(--aqua)}
+.sheet .r{color:var(--ice)}
+.build{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:34px}
+.col .shot{border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:600/760;background:#0a2030}
+.col .shot img{width:100%;object-fit:cover;object-position:top}
+.col h3{margin-top:18px}
+.col p{color:var(--mute);font-size:16px}
+.listen{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cues{list-style:none;margin:8px 0 0;padding:0;border-left:2px solid rgba(255,215,0,.5)}
+.cues li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0 10px 18px;position:relative}
+.cues li::before{content:"";position:absolute;left:-7px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.cues time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cues q{font-weight:700;quotes:"“" "”"}
+.cues .next q{color:var(--ice)}
+.note{font-size:15px;color:var(--mute);margin-top:12px}
+.tables{background:var(--bg2)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:30px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 14px}
+.tcard table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px;margin-top:10px}
+.tcard th{color:var(--mute);font-weight:600;font-size:14px;text-align:right;padding:6px}
+.tcard td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
+.tcard th:first-child,.tcard td:first-child{text-align:left}
+.tcard .h{color:var(--gold);font-weight:700}
+.own .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.own .grid div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.own .grid p{color:var(--mute);font-size:16px;margin:0}
+.safe{border:1px solid rgba(155,210,242,.35);border-radius:18px;padding:18px 20px;margin-top:34px;background:rgba(155,210,242,.06)}
+.safe p{margin:0;max-width:none}
+.get{text-align:left;background:radial-gradient(100% 120% at 0% 100%,#0f3a52,var(--bg) 70%)}
+.get .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:12px;background:var(--gold);color:#05141f;font-weight:800;text-decoration:none}
+.btn+.btn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(240,246,248,.5)}
+.req{font-size:15px;color:var(--mute);margin-top:14px}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer p{max-width:90ch;margin-bottom:10px}
+footer a{color:var(--ink)}
+@media (max-width:900px){.hgrid,.listen{grid-template-columns:minmax(0,1fr)}.pic{min-height:0;margin-top:8px}.phone{margin:0 auto 0 30%;width:min(280px,62%)}.sheet{bottom:6%}}
+@media (max-width:760px){.cols,.own .grid,.tgrid{grid-template-columns:minmax(0,1fr)}.col .shot{aspect-ratio:600/560}}
+@media (max-width:600px){.phone{margin:0 0 0 auto;width:66%}.sheet{position:relative;left:auto;bottom:auto;width:84%;margin-top:-96px;padding:12px 12px 8px}.sheet table{font-size:13px}}
+@media (max-width:480px){.badges img{height:46px}.facts{font-size:14px}}
+@media (prefers-reduced-motion:no-preference){.sheet tr.on td{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{background:rgba(255,215,0,.22)}}}
+</style>
+</head>
+<body>
+
+<header class="band hero" style="padding-bottom:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="top"><img src="assets/icon-96.webp" width="40" height="40" alt="">freefall</div>
+    <div class="hgrid">
+      <div>
+        <h1><span class="ln">Your CO₂ and O₂ tables,</span> <span class="ln">spoken.</span></h1>
+        <p class="lede">Build every round of the table you train: breathe-up, hold, rest. Then close your eyes. freefall announces each stage, calls the time and counts you down.</p>
+        <div class="badges" id="get-top">
+          <a class="store" data-store="appstore" href="https://apps.apple.com/app/id6798930059"><img src="assets/app-store-badge.svg" width="156" height="52" alt="Download on the App Store"></a>
+          <a class="store" data-store="googleplay" href="https://play.google.com/store/apps/details?id=com.justjazz903.breathetimer"><img src="assets/google-play-badge.png" width="175" height="52" alt="Get it on Google Play"></a>
+        </div>
+        <ul class="facts"><li>Pay once, no subscription</li><li>No account</li><li>Works offline</li></ul>
+      </div>
+      <div class="pic">
+        <div class="phone"><img src="assets/run-hold.webp" width="640" height="1385" alt="freefall during a CO₂ table: round 1 of 6, hold stage, 37 seconds left" fetchpriority="high"></div>
+        <div class="sheet" aria-label="The CO₂ table included in freefall">
+          <b>CO₂ table</b><small>included · 6 × 1:30</small>
+          <table>
+            <thead><tr><th scope="col">Round</th><th scope="col">Breathe</th><th scope="col">Hold</th><th scope="col">Rest</th></tr></thead>
+            <tbody><tr class="on"><td>1</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">1:00</td></tr><tr><td>2</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:55</td></tr><tr><td>3</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:50</td></tr><tr><td>4</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:45</td></tr><tr><td>5</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:40</td></tr><tr><td>6</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:35</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band build" aria-labelledby="build-h">
+  <div class="wrap">
+    <h2 id="build-h">Write the table you actually train</h2>
+    <p class="mute">Every round has three stages: breathe, hold and rest. Each stage can be guided, timed, free or switched off, to the second.</p>
+    <div class="cols">
+      <div class="col">
+        <div class="shot"><img src="assets/ed-breathe.webp" width="600" height="1298" alt="Breathe stage editor with guided mode: cycles, inhale, hold after inhale, exhale, hold after exhale, last inhale, last exhale" loading="lazy"></div>
+        <h3>A guided breathe-up</h3>
+        <p>Set the cycles, the inhale and exhale, a hold after either, and a last inhale or last exhale before the hold. The voice leads each breath.</p>
+      </div>
+      <div class="col">
+        <div class="shot"><img src="assets/ed-hold.webp" width="600" height="1298" alt="Hold stage editor with timed mode: duration, reminder interval, countdown, epsilon and remind upward" loading="lazy"></div>
+        <h3>Holds, timed or free</h3>
+        <p>Timed holds from 5 seconds to 10 minutes, with spoken reminders that can come closer together as the hold goes on, and a final countdown. Free holds count up until you tap.</p>
+      </div>
+      <div class="col">
+        <div class="shot"><img src="assets/ed-flow.webp" width="600" height="1298" alt="Training flow editor showing round 1 of 6 with breathe, hold and rest stages" loading="lazy"></div>
+        <h3>Rounds that change</h3>
+        <p>Up to 30 rounds, each with its own breathe, hold and rest. Copy a setting to every matching stage in one tap, then adjust the rounds that differ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="listen-h">
+  <div class="wrap listen">
+    <div>
+      <h2 id="listen-h">Then close your eyes</h2>
+      <p class="mute">You don't watch a timer. freefall speaks every stage, in English or Mandarin, and keeps the screen awake while you train. The voice is on your phone, so it works in flight mode.</p>
+      <p class="note">This is round 1 of the included CO₂ table, as freefall says it.</p>
+    </div>
+    <ol class="cues" aria-label="Spoken cues in the hold of round 1">
+      <li><time>0:00</time><q>Hold for 1 minute 30 seconds.</q></li>
+      <li><time>0:30</time><q>1 minute.</q></li>
+      <li><time>0:59</time><q>31 seconds.</q></li>
+      <li><time>1:20</time><q>10, 9, 8 … 1.</q></li>
+      <li class="next"><time>1:30</time><q>Rest for 1 minute.</q></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band tables" aria-labelledby="tables-h">
+  <div class="wrap">
+    <h2 id="tables-h">Two tables to start from</h2>
+    <p class="mute">Both come with freefall. Change any number, or build your own from scratch.</p>
+    <div class="tgrid">
+      <div class="tcard"><h3>CO₂ tolerance table</h3><span class="mute">Holds stay the same, rest gets shorter.</span><table><thead><tr><th scope="col">Round</th><th scope="col">Breathe</th><th scope="col">Hold</th><th scope="col">Rest</th></tr></thead><tbody><tr><td>1</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">1:00</td></tr><tr><td>2</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:55</td></tr><tr><td>3</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:50</td></tr><tr><td>4</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:45</td></tr><tr><td>5</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:40</td></tr><tr><td>6</td><td class="b">1:00</td><td class="h">1:30</td><td class="r">0:35</td></tr></tbody></table></div>
+      <div class="tcard"><h3>O₂ hypoxia table</h3><span class="mute">Breathe-up stays the same, holds get longer.</span><table><thead><tr><th scope="col">Round</th><th scope="col">Breathe</th><th scope="col">Hold</th><th scope="col">Rest</th></tr></thead><tbody><tr><td>1</td><td class="b">2:00</td><td class="h">1:00</td><td class="r">1:00</td></tr><tr><td>2</td><td class="b">2:00</td><td class="h">1:15</td><td class="r">1:00</td></tr><tr><td>3</td><td class="b">2:00</td><td class="h">1:30</td><td class="r">1:00</td></tr><tr><td>4</td><td class="b">2:00</td><td class="h">1:45</td><td class="r">1:00</td></tr><tr><td>5</td><td class="b">2:00</td><td class="h">2:00</td><td class="r">1:00</td></tr><tr><td>6</td><td class="b">2:00</td><td class="h">2:15</td><td class="r">1:00</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band own" aria-labelledby="own-h">
+  <div class="wrap">
+    <h2 id="own-h">Yours, on your phone</h2>
+    <div class="grid">
+      <div><h3>Pay once</h3><p>One purchase in your app store. No subscription, no in-app purchases.</p></div>
+      <div><h3>No account</h3><p>Nothing to sign up for. Your tables are saved on your phone.</p></div>
+      <div><h3>Works offline</h3><p>The voice is built into the app, so a session never waits for a connection.</p></div>
+      <div><h3>No ads</h3><p>No ads and no tracking in the app. Both stores list it as collecting no data.</p></div>
+      <div><h3>Two languages</h3><p>English and Mandarin, for the screen and for the voice, set separately.</p></div>
+      <div><h3>iPhone and Android</h3><p>iOS 16.4 or later, on iPhone and iPad. Android 7.0 or later.</p></div>
+    </div>
+    <div class="safe"><p><b>Train dry.</b> Never hold your breath in water without a trained buddy watching you, and never hyperventilate before a hold. freefall is a timer, not a coach or a medical device.</p></div>
+  </div>
+</section>
+
+<section class="band get" aria-labelledby="get-h">
+  <div class="wrap row">
+    <div><h2 id="get-h">Get freefall</h2><p class="mute" style="margin:0">Freediving and apnea tables for iPhone and Android.</p></div>
+    <div class="btns">
+      <a class="store btn" data-store="appstore" href="https://apps.apple.com/app/id6798930059">Get it for iPhone</a>
+      <a class="store btn" data-store="googleplay" href="https://play.google.com/store/apps/details?id=com.justjazz903.breathetimer">Get it for Android</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom))">
+  <div class="wrap">
+    <p><a href="https://justjazz903.github.io/freefall-privacy-policy/">Privacy policy</a></p>
+    <p>This page uses cookies from Google's ad measurement (Campaign Manager 360) to count visits and taps on the store buttons that come from our ads. The app itself collects no data.</p>
+    <p>Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p>© 2026 freefall</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== Measurement settings: the ONLY place to edit. =====
+   Fill these from Campaign Manager 360 once the Floodlight activities exist.
+   While any value still holds a placeholder, no Google tag is loaded and no event is sent. */
+const FREEFALL_MEASUREMENT = {
+  floodlightConfig: 'DC-FLOODLIGHT_CONFIG_ID',                                   // e.g. DC-1234567
+  visit:            'DC-FLOODLIGHT_CONFIG_ID/GROUP_TAG/VISIT_ACTIVITY_TAG+standard',
+  clickGooglePlay:  'DC-FLOODLIGHT_CONFIG_ID/GROUP_TAG/PLAY_ACTIVITY_TAG+standard',
+  clickAppStore:    'DC-FLOODLIGHT_CONFIG_ID/GROUP_TAG/APPSTORE_ACTIVITY_TAG+standard',
+  appStoreProviderToken: ''   // App Store Connect provider token (pt) for campaign links; leave empty to skip
+};
+
+const ready = /^DC-\d+$/.test(FREEFALL_MEASUREMENT.floodlightConfig) &&
+  ['visit','clickGooglePlay','clickAppStore'].every(k => /^DC-\d+\/[\w-]+\/[\w-]+\+\w+$/.test(FREEFALL_MEASUREMENT[k]));
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (ready) {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(FREEFALL_MEASUREMENT.floodlightConfig);
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', FREEFALL_MEASUREMENT.floodlightConfig);
+  gtag('event', 'conversion', { allow_custom_scripts: true, send_to: FREEFALL_MEASUREMENT.visit });
+}
+
+/* Campaign parameters from this page's address, passed on in the form each store accepts. */
+const q = new URLSearchParams(location.search);
+const utm = {};
+for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+  const v = q.get(k);
+  if (v) utm[k] = v.slice(0, 100);
+}
+const play = new URL('https://play.google.com/store/apps/details?id=com.justjazz903.breathetimer');
+if (Object.keys(utm).length) play.searchParams.set('referrer', new URLSearchParams(utm).toString());
+const apple = new URL('https://apps.apple.com/app/id6798930059');
+if (FREEFALL_MEASUREMENT.appStoreProviderToken) {
+  apple.searchParams.set('pt', FREEFALL_MEASUREMENT.appStoreProviderToken);
+  apple.searchParams.set('ct', (utm.utm_campaign || 'freefall-landing').slice(0, 40));
+  apple.searchParams.set('mt', '8');
+}
+
+for (const a of document.querySelectorAll('a.store')) {
+  const isPlay = a.dataset.store === 'googleplay';
+  a.href = (isPlay ? play : apple).toString();
+  a.addEventListener('click', ev => {
+    if (!ready || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+    ev.preventDefault();
+    const dest = a.href;
+    let gone = false;
+    const go = () => { if (!gone) { gone = true; location.href = dest; } };
+    gtag('event', 'conversion', {
+      allow_custom_scripts: true,
+      send_to: isPlay ? FREEFALL_MEASUREMENT.clickGooglePlay : FREEFALL_MEASUREMENT.clickAppStore,
+      transport_type: 'beacon',
+      event_callback: go
+    });
+    setTimeout(go, 800);
+  });
+}
+
+}
+</script>
+</body>
+</html>
